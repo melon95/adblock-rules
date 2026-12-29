@@ -1,6 +1,94 @@
 #!name=流媒体去广告
-#!desc=爱奇艺、优酷、腾讯视频、芒果 TV。规则从 GitHub 拉取，只按域名拦截，不解密、不用脚本。
+#!desc=爱奇艺、优酷、腾讯视频、芒果 TV。只按域名拦截，不解密、不用脚本。
 #!category=去广告
 
+# 规则与 ads-streaming.yaml 相同，用网址添加后可由 Shadowrocket 自动更新
+
 [Rule]
-RULE-SET,https://fastly.jsdelivr.net/gh/melon95/adblock-rules@main/ads-streaming.list,REJECT
+# ---- 爱奇艺（含电视端 银河奇异果） ----
+DOMAIN-SUFFIX,cupid.iqiyi.com,REJECT
+DOMAIN-SUFFIX,api.cupid.qiyi.com,REJECT
+DOMAIN-SUFFIX,cupid.ptqy.gitv.tv,REJECT
+DOMAIN-SUFFIX,c.uaa.iqiyi.com,REJECT
+DOMAIN-SUFFIX,static-s.iqiyi.com,REJECT
+DOMAIN-SUFFIX,ifacelog.iqiyi.com,REJECT
+DOMAIN-SUFFIX,mbdlog.iqiyi.com,REJECT
+DOMAIN-SUFFIX,msg.iqiyi.com,REJECT
+DOMAIN-SUFFIX,msg.qy.net,REJECT
+DOMAIN-SUFFIX,msg.ptqy.gitv.tv,REJECT
+DOMAIN-SUFFIX,msga.ptqy.gitv.tv,REJECT
+DOMAIN-SUFFIX,msg.video.ptqy.gitv.tv,REJECT
+DOMAIN-SUFFIX,msg2.video.ptqy.gitv.tv,REJECT
+# ---- 优酷（含电视端 酷喵 / CIBN） ----
+DOMAIN-SUFFIX,atm.youku.com,REJECT
+DOMAIN-SUFFIX,yes.youku.com,REJECT
+DOMAIN-SUFFIX,myes.youku.com,REJECT
+DOMAIN-SUFFIX,apiv4-iyes.youku.com,REJECT
+DOMAIN-SUFFIX,ad.youku.com,REJECT
+DOMAIN-SUFFIX,ad.mobile.youku.com,REJECT
+DOMAIN-SUFFIX,ad.api.3g.youku.com,REJECT
+DOMAIN-SUFFIX,adx-core.youku.com,REJECT
+DOMAIN-SUFFIX,adx-open-service.youku.com,REJECT
+DOMAIN-SUFFIX,ykad-data.youku.com,REJECT
+DOMAIN-SUFFIX,ykad-gateway.youku.com,REJECT
+DOMAIN-SUFFIX,guanggaoad.youku.com,REJECT
+DOMAIN-SUFFIX,r.l.youku.com,REJECT
+DOMAIN-SUFFIX,l.ykimg.com,REJECT
+DOMAIN-SUFFIX,adashx.ut.youku.com,REJECT
+DOMAIN-SUFFIX,statis.api.3g.youku.com,REJECT
+DOMAIN-SUFFIX,adv.ott.cibntv.net,REJECT
+DOMAIN-SUFFIX,atm.cp31.ott.cibntv.net,REJECT
+DOMAIN-SUFFIX,yk-ssp-ad.cp31.ott.cibntv.net,REJECT
+DOMAIN-SUFFIX,ykad-data.cp31.ott.cibntv.net,REJECT
+DOMAIN-SUFFIX,aty.cp45.ott.cibntv.net,REJECT
+DOMAIN-SUFFIX,as.cp61.ott.cibntv.net,REJECT
+# ---- 腾讯视频（含电视端 云视听极光） ----
+DOMAIN-SUFFIX,lives.l.qq.com,REJECT
+DOMAIN-SUFFIX,livep.l.qq.com,REJECT
+DOMAIN-SUFFIX,livew.l.qq.com,REJECT
+DOMAIN-SUFFIX,livec.l.qq.com,REJECT
+DOMAIN-SUFFIX,livem.l.qq.com,REJECT
+DOMAIN-SUFFIX,news.l.qq.com,REJECT
+DOMAIN-SUFFIX,p.l.qq.com,REJECT
+DOMAIN-SUFFIX,p2.l.qq.com,REJECT
+DOMAIN-SUFFIX,us.l.qq.com,REJECT
+DOMAIN-SUFFIX,vd.l.qq.com,REJECT
+DOMAIN-SUFFIX,vd6.l.qq.com,REJECT
+DOMAIN-SUFFIX,vi.l.qq.com,REJECT
+DOMAIN-SUFFIX,w.l.qq.com,REJECT
+DOMAIN-SUFFIX,c.l.qq.com,REJECT
+DOMAIN-SUFFIX,c2.l.qq.com,REJECT
+DOMAIN-SUFFIX,cm.l.qq.com,REJECT
+DOMAIN-SUFFIX,adss.video.qq.com,REJECT
+DOMAIN-SUFFIX,btrace.video.qq.com,REJECT
+DOMAIN-SUFFIX,rlog.video.qq.com,REJECT
+DOMAIN-SUFFIX,tj.video.qq.com,REJECT
+DOMAIN-SUFFIX,wa.gtimg.com,REJECT
+DOMAIN-SUFFIX,pgdt.gtimg.cn,REJECT
+DOMAIN-SUFFIX,lives.l.ott.video.qq.com,REJECT
+DOMAIN-SUFFIX,livep.l.ott.video.qq.com,REJECT
+DOMAIN-SUFFIX,news-l.play.ott.video.qq.com,REJECT
+DOMAIN-SUFFIX,omgmta.play.ott.video.qq.com,REJECT
+DOMAIN-SUFFIX,lives.l.cp81.ott.cibntv.net,REJECT
+DOMAIN-SUFFIX,news-l.play.cp81.ott.cibntv.net,REJECT
+DOMAIN-SUFFIX,omgmta.play.cp81.ott.cibntv.net,REJECT
+DOMAIN-SUFFIX,mtrace.play.cp81.ott.cibntv.net,REJECT
+DOMAIN-SUFFIX,lives.l.aiseet.atianqi.com,REJECT
+DOMAIN-SUFFIX,livep.l.aiseet.atianqi.com,REJECT
+DOMAIN-SUFFIX,t-l.play.aiseet.atianqi.com,REJECT
+DOMAIN-SUFFIX,omgmta.play.aiseet.atianqi.com,REJECT
+DOMAIN-SUFFIX,btrace.play.aiseet.atianqi.com,REJECT
+DOMAIN-SUFFIX,mtrace.play.aiseet.atianqi.com,REJECT
+# ---- 芒果 TV（手机端和电视端） ----
+DOMAIN-SUFFIX,da.mgtv.com,REJECT
+DOMAIN-SUFFIX,da.hunantv.com,REJECT
+DOMAIN-SUFFIX,cmop.mgtv.com,REJECT
+DOMAIN-SUFFIX,log.hunantv.com,REJECT
+DOMAIN-SUFFIX,log.event.hunantv.com,REJECT
+DOMAIN-SUFFIX,mobaliyun.res.mgtv.com,REJECT
+DOMAIN-SUFFIX,imgaliyun.res.mgtv.com,REJECT
+DOMAIN-SUFFIX,ott-v0-al.data.mgtv.com,REJECT
+DOMAIN-SUFFIX,ott.v1.data.mgtv.com,REJECT
+# ---- 视频贴片常用的广告监测 ----
+DOMAIN-SUFFIX,miaozhen.com,REJECT
+DOMAIN-SUFFIX,admaster.com.cn,REJECT
