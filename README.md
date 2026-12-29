@@ -23,7 +23,7 @@ rules:
 用下面的地址添加模块，并在设置里打开模块的自动后台更新：
 
 ```
-https://fastly.jsdelivr.net/gh/melon95/adblock-rules@main/ads-streaming.sgmodule
+https://fastly.jsdelivr.net/gh/melon95/adblock-rules@main/ads-video.sgmodule
 ```
 
 B 站和小红书的开屏广告用另一个模块，需要开启 HTTPS 解密并信任证书：
@@ -34,7 +34,7 @@ https://fastly.jsdelivr.net/gh/melon95/adblock-rules@main/ads-lite.sgmodule
 
 ## 说明
 
-广告和正片共用同一个域名时拦不住，片头也可能变成黑屏倒计时。某个平台无法播放时，删掉 `ads-streaming.yaml` 和 `ads-streaming.sgmodule` 里对应的一段。
+广告和正片共用同一个域名时拦不住，片头也可能变成黑屏倒计时。某个平台无法播放时，删掉 `ads-streaming.yaml` 和 `ads-video.sgmodule` 里对应的一段。
 
 ## 来源与许可
 
