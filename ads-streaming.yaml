@@ -15,6 +15,7 @@ payload:
   - '+.msga.ptqy.gitv.tv'
   - '+.msg.video.ptqy.gitv.tv'
   - '+.msg2.video.ptqy.gitv.tv'
+  - '+.tracker.sns.iqiyi.com'
   # ---- 优酷（含电视端 酷喵 / CIBN） ----
   - '+.atm.youku.com'
   - '+.yes.youku.com'
@@ -38,6 +39,8 @@ payload:
   - '+.ykad-data.cp31.ott.cibntv.net'
   - '+.aty.cp45.ott.cibntv.net'
   - '+.as.cp61.ott.cibntv.net'
+  - '+.playlog.youku.com'
+  - '+.statis.mobile.youku.com'
   # ---- 腾讯视频（含电视端 云视听极光） ----
   - '+.lives.l.qq.com'
   - '+.livep.l.qq.com'
@@ -75,6 +78,15 @@ payload:
   - '+.omgmta.play.aiseet.atianqi.com'
   - '+.btrace.play.aiseet.atianqi.com'
   - '+.mtrace.play.aiseet.atianqi.com'
+  - '+.bs.l.qq.com'
+  - '+.cb.l.qq.com'
+  - '+.hm.l.qq.com'
+  - '+.imc.l.qq.com'
+  - '+.l2.l.qq.com'
+  - '+.lb.l.qq.com'
+  - '+.ls.l.qq.com'
+  - '+.mark.l.qq.com'
+  - '+.u.l.qq.com'
   # ---- 芒果 TV（手机端和电视端） ----
   - '+.da.mgtv.com'
   - '+.da.hunantv.com'
@@ -85,6 +97,9 @@ payload:
   - '+.imgaliyun.res.mgtv.com'
   - '+.ott-v0-al.data.mgtv.com'
   - '+.ott.v1.data.mgtv.com'
+  - '+.log.p2p.hunantv.com'
+  - '+.log.so.hunantv.com'
+  - '+.log.v2.hunantv.com'
   # ---- 视频贴片常用的广告监测 ----
   - '+.miaozhen.com'
   - '+.admaster.com.cn'

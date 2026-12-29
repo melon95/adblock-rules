@@ -15,6 +15,7 @@ DOMAIN-SUFFIX,msg.ptqy.gitv.tv
 DOMAIN-SUFFIX,msga.ptqy.gitv.tv
 DOMAIN-SUFFIX,msg.video.ptqy.gitv.tv
 DOMAIN-SUFFIX,msg2.video.ptqy.gitv.tv
+DOMAIN-SUFFIX,tracker.sns.iqiyi.com
 # ---- 优酷（含电视端 酷喵 / CIBN） ----
 DOMAIN-SUFFIX,atm.youku.com
 DOMAIN-SUFFIX,yes.youku.com
@@ -38,6 +39,8 @@ DOMAIN-SUFFIX,yk-ssp-ad.cp31.ott.cibntv.net
 DOMAIN-SUFFIX,ykad-data.cp31.ott.cibntv.net
 DOMAIN-SUFFIX,aty.cp45.ott.cibntv.net
 DOMAIN-SUFFIX,as.cp61.ott.cibntv.net
+DOMAIN-SUFFIX,playlog.youku.com
+DOMAIN-SUFFIX,statis.mobile.youku.com
 # ---- 腾讯视频（含电视端 云视听极光） ----
 DOMAIN-SUFFIX,lives.l.qq.com
 DOMAIN-SUFFIX,livep.l.qq.com
@@ -75,6 +78,15 @@ DOMAIN-SUFFIX,t-l.play.aiseet.atianqi.com
 DOMAIN-SUFFIX,omgmta.play.aiseet.atianqi.com
 DOMAIN-SUFFIX,btrace.play.aiseet.atianqi.com
 DOMAIN-SUFFIX,mtrace.play.aiseet.atianqi.com
+DOMAIN-SUFFIX,bs.l.qq.com
+DOMAIN-SUFFIX,cb.l.qq.com
+DOMAIN-SUFFIX,hm.l.qq.com
+DOMAIN-SUFFIX,imc.l.qq.com
+DOMAIN-SUFFIX,l2.l.qq.com
+DOMAIN-SUFFIX,lb.l.qq.com
+DOMAIN-SUFFIX,ls.l.qq.com
+DOMAIN-SUFFIX,mark.l.qq.com
+DOMAIN-SUFFIX,u.l.qq.com
 # ---- 芒果 TV（手机端和电视端） ----
 DOMAIN-SUFFIX,da.mgtv.com
 DOMAIN-SUFFIX,da.hunantv.com
@@ -85,6 +97,9 @@ DOMAIN-SUFFIX,mobaliyun.res.mgtv.com
 DOMAIN-SUFFIX,imgaliyun.res.mgtv.com
 DOMAIN-SUFFIX,ott-v0-al.data.mgtv.com
 DOMAIN-SUFFIX,ott.v1.data.mgtv.com
+DOMAIN-SUFFIX,log.p2p.hunantv.com
+DOMAIN-SUFFIX,log.so.hunantv.com
+DOMAIN-SUFFIX,log.v2.hunantv.com
 # ---- 视频贴片常用的广告监测 ----
 DOMAIN-SUFFIX,miaozhen.com
 DOMAIN-SUFFIX,admaster.com.cn

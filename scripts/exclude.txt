@@ -1,17 +1,1 @@
 # 不自动加入的域名，每行一个，子域名也会排除
-# 下面是启用自动更新时上游已有、但没有收进规则的域名
-bs.l.qq.com
-cb.l.qq.com
-hm.l.qq.com
-imc.l.qq.com
-l2.l.qq.com
-lb.l.qq.com
-ls.l.qq.com
-mark.l.qq.com
-u.l.qq.com
-log.p2p.hunantv.com
-log.so.hunantv.com
-log.v2.hunantv.com
-playlog.youku.com
-statis.mobile.youku.com
-tracker.sns.iqiyi.com
