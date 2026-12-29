@@ -1,0 +1,47 @@
+#!name=去广告精简版
+#!desc=B站、小红书。不使用第三方脚本。需开启 HTTPS 解密。
+#!category=去广告
+
+# 某个 app 异常时，从最后一行 hostname 里删掉它的域名，就不再解密和改写它：
+#   B站 app.bilibili.com    小红书 edith.xiaohongshu.com, www.xiaohongshu.com
+# 思路参考 kokoryh/Sparkle、misakayyds/shadowrocket-modules（GPL-3.0）、
+# app2smile/rules、lalifeier/Shadowrocket，已改写为内置规则
+
+[Rule]
+# ---- B站 ----
+DOMAIN,cm.bilibili.com,REJECT
+# 数据上报
+DOMAIN,dataflow.biliapi.com,REJECT
+# 备用域名和自带 DNS 会绕过解密，拦掉后 B 站会改用 app.bilibili.com
+DOMAIN,app.biliapi.com,REJECT
+DOMAIN,app.biliapi.net,REJECT
+DOMAIN,httpdns.bilivideo.com,REJECT
+# 只对这一个域名关闭 QUIC，不影响其他 app 和视频播放
+AND,((DOMAIN,app.bilibili.com),(PROTOCOL,UDP),(DST-PORT,443)),REJECT-NO-DROP
+
+[URL Rewrite]
+# ---- 小红书 ----
+^https:\/\/(?:www|edith)\.xiaohongshu\.com\/api\/sns\/v1\/ads\/resource(?:\?|$) - reject-dict
+
+[Header Rewrite]
+# ---- B站 ----
+http-response ^https:\/\/app\.bilibili\.com(?::443)?\/ header-del Alt-Svc
+
+[Body Rewrite]
+# ---- B站 ----
+# 开屏：必须返回完整的空结构；直接拒绝会让 B 站改放已缓存的广告
+http-response-jq ^https:\/\/app\.bilibili\.com(?::443)?\/x\/v2\/splash\/list(?:\?|$) '{"code":0,"message":"OK","ttl":1,"data":{"max_time":0,"min_interval":31536000,"pull_interval":31536000,"keep_ids":[],"list":[{}],"show":[],"splash_request_id":""}}'
+http-response-jq ^https:\/\/app\.bilibili\.com(?::443)?\/x\/v2\/splash\/show(?:\?|$) '{"code":0,"message":"OK","ttl":1,"data":{"show":[]}}'
+http-response-jq ^https:\/\/app\.bilibili\.com(?::443)?\/x\/v2\/splash\/event\/list2?(?:\?|$) '{"code":0,"message":"OK","ttl":1,"data":{"event_list":[]}}'
+http-response-jq ^https:\/\/app\.bilibili\.com(?::443)?\/x\/v2\/splash\/brand\/list(?:\?|$) '{"code":0,"message":"OK","ttl":1,"data":{"pull_interval":31536000,"forcibly":0,"rule":0,"list":[],"preload":[],"has_new_splash_set":0}}'
+# 预下载的开屏素材
+http-response-jq ^https:\/\/app\.bilibili\.com(?::443)?\/x\/resource\/peak\/download(?:\?|$) 'if ((.data?.resource? // null) | type) == "array" then .data.resource |= map(if (((.type? // null) | type) == "string") and (.type | test("splash")) and (((.list? // null) | type) == "array") then .list = [] else . end) else . end'
+# 首页推荐和竖屏视频流：只删有明确广告标记的卡片
+http-response-jq ^https:\/\/app\.bilibili\.com(?::443)?\/x\/v2\/feed\/index(?:\/story)?(?:\?|$) 'if ((.data?.items? // null) | type) == "array" then .data.items |= map(select(((.ad_info? // null) == null) and ((((.card_goto? // "") | tostring) | test("(^|_)ad(_|$)")) | not) and ((((.card_type? // "") | tostring) | startswith("cm_")) | not))) else . end'
+
+# ---- 小红书 ----
+# 把开屏广告的投放时间改到 2090 年
+http-response-jq ^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v2\/system_service\/splash_config(?:\?|$) 'if ((.data?.ads_groups? // null) | type) == "array" then .data.ads_groups |= map(.start_time = 3818332800 | .end_time = 3818419199 | if ((.ads? // null) | type) == "array" then .ads |= map(.start_time = 3818332800 | .end_time = 3818419199) else . end) else . end'
+
+[MITM]
+hostname = %APPEND% app.bilibili.com, edith.xiaohongshu.com, www.xiaohongshu.com
