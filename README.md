@@ -26,6 +26,12 @@ rules:
 https://fastly.jsdelivr.net/gh/melon95/adblock-rules@main/ads-video.sgmodule
 ```
 
+不想用模块时，也可以在配置的 `[Rule]` 段靠前位置加一行，两种方式选一种：
+
+```
+RULE-SET,https://fastly.jsdelivr.net/gh/melon95/adblock-rules@main/ads-video.list,REJECT
+```
+
 B 站和小红书的开屏广告用另一个模块，需要开启 HTTPS 解密并信任证书：
 
 ```
@@ -34,7 +40,7 @@ https://fastly.jsdelivr.net/gh/melon95/adblock-rules@main/ads-lite.sgmodule
 
 ## 说明
 
-广告和正片共用同一个域名时拦不住，片头也可能变成黑屏倒计时。某个平台无法播放时，删掉 `ads-streaming.yaml` 和 `ads-video.sgmodule` 里对应的一段。
+广告和正片共用同一个域名时拦不住，片头也可能变成黑屏倒计时。某个平台无法播放时，删掉 `ads-streaming.yaml`、`ads-video.sgmodule` 和 `ads-video.list` 里对应的一段。
 
 ## 来源与许可
 
