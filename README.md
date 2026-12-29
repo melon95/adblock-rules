@@ -18,7 +18,17 @@ rules:
 - RULE-SET,ads-streaming,REJECT
 ```
 
-广告和正片共用同一个域名时拦不住，片头也可能变成黑屏倒计时。某个平台无法播放时，删掉 `ads-streaming.yaml` 里对应的一段。
+## Shadowrocket
+
+用下面的地址添加模块，规则列表 `ads-streaming.list` 会由模块引用：
+
+```
+https://fastly.jsdelivr.net/gh/melon95/adblock-rules@main/ads-streaming.sgmodule
+```
+
+## 说明
+
+广告和正片共用同一个域名时拦不住，片头也可能变成黑屏倒计时。某个平台无法播放时，删掉 `ads-streaming.yaml` 和 `ads-streaming.list` 里对应的一段。
 
 ## 来源与许可
 

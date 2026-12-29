@@ -1,0 +1,6 @@
+#!name=流媒体去广告
+#!desc=爱奇艺、优酷、腾讯视频、芒果 TV。规则从 GitHub 拉取，只按域名拦截，不解密、不用脚本。
+#!category=去广告
+
+[Rule]
+RULE-SET,https://fastly.jsdelivr.net/gh/melon95/adblock-rules@main/ads-streaming.list,REJECT
