@@ -38,6 +38,16 @@ B 站和小红书的开屏广告用另一个模块，需要开启 HTTPS 解密�
 https://fastly.jsdelivr.net/gh/melon95/adblock-rules@main/ads-lite.sgmodule
 ```
 
+## 自动更新
+
+GitHub Actions 每周一凌晨（北京时间）从上游名单更新流媒体规则，三个文件同步生成，结果写在 `last-check.txt`。
+
+- 新增：只收四个平台下、名字像广告或统计、并且能解析的域名。
+- 删除：三份上游名单都不再收录的域名。
+- 停止：下载不完整、一次新增或删除超过 10 条、规则会盖住正常播放域名时，不提交任何改动。
+
+某个域名造成误伤时，把它写进 `scripts/exclude.txt`，再从 `ads-streaming.yaml` 删掉，以后不会再加回来。`ads-streaming.yaml` 是数据源，另外两个文件会在下次运行时重新生成。`ads-lite.sgmodule` 不参与自动更新。
+
 ## 说明
 
 广告和正片共用同一个域名时拦不住，片头也可能变成黑屏倒计时。某个平台无法播放时，删掉 `ads-streaming.yaml`、`ads-video.sgmodule` 和 `ads-video.list` 里对应的一段。
